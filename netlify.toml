@@ -1,0 +1,8 @@
+[build]
+  publish = "." # O diretório raiz contém o index.html e os assets
+  functions = "netlify/functions" # Onde ficarão as funções serverless
+
+[[redirects]]
+  from = "/api/webhooks/kiwify"
+  to = "/.netlify/functions/webhook"
+  status = 200

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Universo da Barbearia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C9A84C;
+      --gold-bright: #F5C842;
+      --gold-deep: #8B6914;
+      --bg: #060605;
+      --bg-card: #12100A;
+    }
+
+    html, body {
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: #fff;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ══ HERO DASHBOARD ══ */
+    .hero-dash {
+      position: relative;
+      background-image: url('https://cursobarbeiro.com.br/wp-content/uploads/2024/03/bg-Barbeiro.jpg');
+      background-size: cover;
+      background-position: center;
+      padding-bottom: 80px;
+      border-bottom: 1px solid rgba(201,168,76,.15);
+    }
+    .hero-dash::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(6,6,5,0.96) 0%, rgba(20,17,5,0.85) 50%, var(--bg) 100%);
+      z-index: 1;
+    }
+    .hero-dash::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(201,168,76,0.02) 20px, rgba(201,168,76,0.02) 21px);
+      z-index: 1;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Navbar dentro do Hero */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      margin-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+    .nav-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      object-fit: cover;
+    }
+    .nav-greeting {
+      font-size: 14px; color: rgba(255,255,255,.6);
+    }
+    .nav-greeting strong {
+      display: block; color: #fff; font-size: 15px; font-weight: 700;
+    }
+    .nav-actions {
+      display: flex; gap: 16px; align-items: center;
+    }
+    .nav-btn {
+      color: var(--gold-bright);
+      font-size: 13px; font-weight: 600;
+      text-decoration: none;
+      padding: 8px 16px;
+      border: 1px solid rgba(201,168,76,.3);
+      border-radius: 8px;
+      transition: .2s;
+    }
+    .nav-btn:hover { background: rgba(201,168,76,.1); }
+
+    /* Hero Content (Split) */
+    .hero-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 60px;
+      animation: fadeUp .8s ease-out both;
+    }
+    
+    .hero-text {
+      flex: 1;
+      max-width: 600px;
+    }
+    .hero-tag {
+      display: inline-block;
+      padding: 6px 16px;
+      background: rgba(201,168,76,.1);
+      border: 1px solid rgba(201,168,76,.3);
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      backdrop-filter: blur(4px);
+    }
+    .hero-title {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #FFF6D9 0%, #F5C842 45%, #C9A84C 80%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
+      letter-spacing: -.02em;
+    }
+    .hero-desc {
+      font-size: 16px; line-height: 1.6; color: rgba(255,255,255,.7);
+      margin-bottom: 32px;
+    }
+
+    /* Hero Stats / Continue */
+    .hero-stats {
+      display: flex; gap: 24px; margin-bottom: 32px;
+    }
+    .stat-item {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.05);
+      padding: 16px 20px;
+      border-radius: 12px;
+      min-width: 140px;
+    }
+    .stat-val { font-size: 24px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .stat-label { font-size: 12px; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .05em; font-weight: 600;}
+
+    .btn-continue {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 16px 32px;
+      background: linear-gradient(135deg, var(--gold-deep) 0%, var(--gold-bright) 100%);
+      color: #000; font-size: 15px; font-weight: 800;
+      border-radius: 12px; text-decoration: none;
+      transition: .3s;
+      box-shadow: 0 4px 20px rgba(201,168,76,.3);
+    }
+    .btn-continue:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,.4); }
+    .btn-continue svg { width: 18px; height: 18px; stroke: #000; stroke-width: 2.5; fill: none; transition: .2s; }
+    .btn-continue:hover svg { transform: translateX(4px); }
+
+    /* Emblema Dashboard */
+    .hero-visual {
+      flex: 0.8;
+      display: flex; justify-content: flex-end;
+    }
+    .hero-logo {
+      height: 280px; width: auto;
+      animation: logoBreath 4.5s ease-in-out infinite;
+      filter: drop-shadow(0 0 35px rgba(245,200,66,.4));
+    }
+    @keyframes logoBreath {
+      0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 25px rgba(245,200,66,.4)); }
+      50% { transform: translateY(-10px) scale(1.02); filter: drop-shadow(0 0 50px rgba(245,200,66,.7)); }
+    }
+
+    /* ══ MAIN CONTENT (CURSOS) ══ */
+    .courses-section {
+      padding: 60px 0 100px;
+      background: var(--bg);
+      position: relative;
+    }
+    .section-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 32px;
+    }
+    .section-title {
+      font-size: 24px; font-weight: 800; color: #fff;
+    }
+    .section-link {
+      font-size: 14px; font-weight: 600; color: var(--gold); text-decoration: none;
+    }
+
+    .courses-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px;
+    }
+    .course-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,.05);
+      border-radius: 16px; overflow: hidden;
+      text-decoration: none; display: flex; flex-direction: column;
+      transition: .3s;
+    }
+    .course-card:hover {
+      border-color: rgba(201,168,76,.4);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(0,0,0,.5), 0 0 20px rgba(201,168,76,.1);
+    }
+    .card-thumb {
+      position: relative; padding-top: 56.25%; background: #000;
+    }
+    .card-thumb img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .8; transition: .5s;
+    }
+    .course-card:hover .card-thumb img { opacity: 1; transform: scale(1.05); }
+    .card-play {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%) scale(.9);
+      width: 48px; height: 48px; border-radius: 50%; background: rgba(0,0,0,.6);
+      border: 2px solid var(--gold); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      transition: .3s; opacity: 0;
+    }
+    .card-play svg { width: 16px; height: 16px; fill: var(--gold-bright); margin-left: 2px; }
+    .course-card:hover .card-play { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+
+    .card-body {
+      padding: 20px; flex: 1; display: flex; flex-direction: column;
+    }
+    .card-name {
+      font-size: 15px; font-weight: 700; color: #fff; line-height: 1.4; margin-bottom: 16px;
+    }
+    .card-prog-wrap { margin-top: auto; }
+    .card-prog-row {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+    }
+    .prog-label { font-size: 11px; font-weight: 600; color: rgba(255,255,255,.5); text-transform: uppercase; }
+    .prog-pct { font-size: 12px; font-weight: 700; color: var(--gold-bright); }
+    .prog-track { margin-bottom: 8px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.1); overflow: hidden;}
+    .prog-fill { height: 100%; background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright)); border-radius: 4px; }
+    .prog-sub { font-size: 11px; color: rgba(255,255,255,.4); }
+
+    /* Responsivo */
+    @media (max-width: 960px) {
+      .hero-content { flex-direction: column-reverse; text-align: center; gap: 40px; }
+      .hero-visual { justify-content: center; width: 100%; }
+      .hero-logo { height: 200px; }
+      .hero-stats { justify-content: center; }
+      .navbar { flex-direction: column; gap: 20px; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ HERO SECTION COM FUNDO PREMIUM ══ -->
+  <header class="hero-dash">
+    <div class="container">
+      
+      <!-- Navbar -->
+      <nav class="navbar">
+        <div class="nav-user">
+          <img src="https://i.pravatar.cc/150?img=11" alt="Perfil" class="nav-avatar">
+          <div class="nav-greeting">
+            Bem-vindo de volta,
+            <strong>Luan Fernandes</strong>
+          </div>
+        </div>
+        <div class="nav-actions">
+          <a href="#" class="nav-btn">Comunidade</a>
+          <a href="#" class="nav-btn" style="border-color:transparent;">Meu Perfil</a>
+        </div>
+      </nav>
+
+      <!-- Showcase -->
+      <div class="hero-content">
+        <div class="hero-text">
+          <div class="hero-tag">Sua Jornada</div>
+          <h1 class="hero-title">Continue de onde parou</h1>
+          <p class="hero-desc">Você está a poucos passos de concluir o módulo de corte na tesoura. Assista à próxima aula e garanta seu certificado.</p>
+          
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-val">12</div>
+              <div class="stat-label">Aulas Concluídas</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-val">3</div>
+              <div class="stat-label">Certificados</div>
+            </div>
+          </div>
+
+          <a href="aula.html" class="btn-continue">
+            Retomar Aula
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+
+        <div class="hero-visual">
+          <canvas id="logoCrest" class="hero-logo"></canvas>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ══ CONTEÚDO MINHA ÁREA ══ -->
+  <section class="courses-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Minha Biblioteca</h2>
+        <a href="#" class="section-link">Ver todos os bônus &rarr;</a>
+      </div>
+
+      <div class="courses-grid" id="coursesGrid"></div>
+    </div>
+  </section>
+
+  <script>
+    /* ── Renderização dos Cursos ── */
+    const courses = [
+      {
+        id: 1,
+        name: "Domínio do Corte Moicano",
+        slug: "corte-moicano",
+        thumb: "https://i.ibb.co/vxzLvrmx/Whats-App-Image-2026-04-07-at-20-49-13.jpg",
+        progress: 100, sub: "Curso Finalizado",
+      },
+      {
+        id: 2,
+        name: "Domínio do Corte do Jaca",
+        slug: "corte-do-jaca",
+        thumb: "https://i.ibb.co/gbm1n4w9/Whats-App-Image-2026-04-07-at-12-52-41-1.jpg",
+        progress: 45, sub: "Conclusão estimada: 2 hrs",
+      },
+      {
+        id: 3,
+        name: "Domínio do Corte Americano",
+        slug: "Corte Americano",
+        thumb: "https://i.ibb.co/xKT9p9zV/Whats-App-Image-2026-04-06-at-23-05-55.jpg",
+        progress: 12, sub: "Módulo 2 em andamento",
+      },
+      {
+        id: 4,
+        name: "Técnica Nevou: O Segredo do Branco Perfeito",
+        slug: "Como fazer nevou",
+        thumb: "https://i.ibb.co/jvgjRwKd/Whats-App-Image-2026-04-06-at-23-14-18.jpg",
+        progress: 0, sub: "Este módulo está bloqueado",
+        locked: true,
+        price: "59,90"
+      },
+    ];
+
+    document.getElementById('coursesGrid').innerHTML = courses.map((c, i) => `
+      <a href="${c.locked ? '#' : 'curso.html?slug=' + encodeURIComponent(c.slug) + '&id=' + c.id}"
+         class="course-card ${c.locked ? 'locked-course' : ''}" style="animation: fadeUp .6s ease ${0.2 + i * 0.1}s both; ${c.locked ? 'cursor: not-allowed;' : ''}">
+        <div class="card-thumb">
+          ${c.price ? `<div style="position:absolute; top: 12px; right: 12px; background: #25D366; color: #fff; padding: 4px 10px; border-radius: 6px; font-weight: 800; font-size: 13px; z-index: 2; box-shadow: 0 4px 12px rgba(37,211,102,0.4); border: 1px solid rgba(255,255,255,0.2);">R$ ${c.price}</div>` : ''}
+          <img src="${c.thumb}" alt="${c.name}" loading="lazy" style="${c.locked ? 'opacity: 0.3; filter: grayscale(100%);' : ''}"/>
+          <div class="card-play" style="${c.locked ? 'opacity: 1; transform: translate(-50%,-50%) scale(1); background: rgba(0,0,0,0.8); border-color: rgba(255,255,255,0.2);' : ''}">
+            ${c.locked 
+              ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px; stroke: #fff;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'
+              : '<svg viewBox="0 0 16 16"><path d="M3 2l11 6-11 6V2z"/></svg>'
+            }
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">${c.name}</div>
+          <div class="card-prog-wrap">
+            <div class="card-prog-row">
+              <span class="prog-label">Progresso</span>
+              <span class="prog-pct">${c.progress}%</span>
+            </div>
+            <div class="prog-track">
+              <div class="prog-fill" style="width:${c.progress}%"></div>
+            </div>
+            <div class="prog-sub">${c.sub}</div>
+          </div>
+        </div>
+      </a>
+    `).join('');
+
+    /* ── Logo Canvas com transições suaves de fundo ── */
+    (function() {
+      const canvas = document.getElementById('logoCrest');
+      const ctx = canvas.getContext('2d');
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = function() {
+        canvas.width = img.width;
+        canvas.height = img.height;
+        // Ajusta tamanho CSS proporcional
+        canvas.style.width = (280 * img.width / img.height) + 'px';
+        ctx.drawImage(img, 0, 0);
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const data = imageData.data;
+        for (let i = 0; i < data.length; i += 4) {
+          const brightness = data[i] * 0.299 + data[i+1] * 0.587 + data[i+2] * 0.114;
+          if (brightness < 18) data[i+3] = 0;
+          else if (brightness < 40) data[i+3] = Math.round((brightness - 18) / 22 * 255);
+        }
+        ctx.putImageData(imageData, 0, 0);
+      };
+      img.src = 'https://i.ibb.co/jvLYcPLF/image-bloom-low-2x.png';
+    })();
+  </script>
+</body>
+</html>

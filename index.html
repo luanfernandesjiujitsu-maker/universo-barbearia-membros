@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Área de Membros | Universo da Barbearia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C9A84C;
+      --gold-bright: #F5C842;
+      --gold-deep: #8B6914;
+      --bg: #060605;
+      --bg-light: #12100A;
+    }
+
+    html, body {
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: #fff;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ═══ LAYOUT SPLIT ═══ */
+    .split-layout {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* ══ LEFT: SHOWCASE (CARA DE CURSO) ══ */
+    .showcase {
+      flex: 1.3;
+      position: relative;
+      background-image: url('https://cursobarbeiro.com.br/wp-content/uploads/2024/03/bg-Barbeiro.jpg');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px 8%;
+      overflow: hidden;
+    }
+
+    /* Overlay escuro/dourado sobre a foto de fundo */
+    .showcase::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(6,6,5,0.96) 0%, rgba(20,17,5,0.82) 50%, rgba(139,105,20,0.2) 100%);
+      z-index: 1;
+    }
+
+    /* Padrão geométrico sutil */
+    .showcase::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: 
+        repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(201,168,76,0.02) 20px, rgba(201,168,76,0.02) 21px);
+      z-index: 1;
+    }
+
+    .showcase-content {
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+      animation: fadeRight .8s ease-out both;
+    }
+
+    /* Emblema flutuante */
+    .showcase-logo {
+      height: 160px;
+      width: auto;
+      display: block;
+      margin-bottom: 32px;
+      animation: logoBreath 4.5s ease-in-out infinite;
+      filter: drop-shadow(0 0 25px rgba(245,200,66,.5));
+    }
+
+    @keyframes logoBreath {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        filter: drop-shadow(0 0 25px rgba(245,200,66,.5)) drop-shadow(0 0 50px rgba(245,200,66,.2));
+      }
+      50% {
+        transform: translateY(-8px) scale(1.02);
+        filter: drop-shadow(0 0 45px rgba(245,200,66,.8)) drop-shadow(0 0 90px rgba(245,200,66,.3));
+      }
+    }
+
+    /* Títulos do Showcase */
+    .showcase-tag {
+      display: inline-block;
+      padding: 6px 16px;
+      background: rgba(201,168,76,.1);
+      border: 1px solid rgba(201,168,76,.3);
+      border-radius: 99px;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      backdrop-filter: blur(4px);
+    }
+
+    .showcase-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #FFF6D9 0%, #F5C842 45%, #C9A84C 80%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .showcase-desc {
+      font-size: 17px;
+      line-height: 1.6;
+      color: rgba(255,255,255,.7);
+      margin-bottom: 40px;
+      max-width: 500px;
+    }
+
+    /* Feature Cards */
+    .features-row {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 48px;
+    }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(201,168,76,.15);
+      padding: 12px 20px;
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+    }
+    .feature-icon {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(201,168,76,.1);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold-bright);
+    }
+    .feature-text {
+      font-size: 13px; font-weight: 600; color: #fff;
+    }
+
+    /* Prova Social & Garantia */
+    .trust-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .trust-divider {
+      width: 1px; height: 32px;
+      background: rgba(201,168,76,.2);
+    }
+    .social-proof {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .avatars {
+      display: flex;
+    }
+    .avatars img {
+      width: 40px; height: 40px;
+      border-radius: 50%; border: 2px solid var(--gold);
+      margin-left: -12px; object-fit: cover;
+    }
+    .avatars img:first-child { margin-left: 0; }
+    .social-text {
+      font-size: 13px; color: rgba(255,255,255,.8); line-height: 1.4;
+    }
+    .social-text strong {
+      color: var(--gold-bright); font-weight: 700;
+    }
+    
+    /* Selo de Garantia */
+    .guarantee-seal {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .seal-icon {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(201,168,76,.1);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold-bright);
+    }
+    .seal-icon svg { width: 20px; height: 20px; }
+    .seal-text {
+      font-size: 13px; color: rgba(255,255,255,.8); line-height: 1.4;
+    }
+    .seal-text strong { color: var(--gold-bright); font-weight: 700; }
+
+    /* ══ RIGHT: LOGIN PANEL ══ */
+    .login-panel {
+      flex: 0.8;
+      min-width: 480px;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      position: relative;
+    }
+    /* Sombra interna para separar o painel */
+    .login-panel::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0; width: 1px;
+      background: rgba(201,168,76,.15);
+      box-shadow: -10px 0 30px rgba(0,0,0,.8);
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 400px;
+      animation: fadeUp .6s ease-out .2s both;
+    }
+
+    .login-title-small {
+      font-family: 'Inter', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .login-subtitle {
+      font-size: 14px;
+      color: rgba(255,255,255,.5);
+      margin-bottom: 32px;
+    }
+
+    /* Aviso de Senha */
+    .pw-hint {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(201,168,76,.08);
+      border-left: 3px solid var(--gold);
+      padding: 12px 16px;
+      border-radius: 4px;
+      margin-bottom: 32px;
+    }
+    .pw-hint svg {
+      width: 20px; height: 20px; stroke: var(--gold-bright); fill: none; stroke-width: 2; flex-shrink: 0;
+    }
+    .pw-hint p {
+      font-size: 12px; color: rgba(255,255,255,.7); line-height: 1.5;
+    }
+    .pw-hint strong { color: #fff; letter-spacing: .05em; font-family: monospace; font-size: 13px; background: rgba(0,0,0,.3); padding: 2px 6px; border-radius: 4px;}
+
+    /* Form Inputs */
+    .input-wrap {
+      position: relative;
+      margin-bottom: 16px;
+    }
+    .input-icon {
+      position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+      width: 20px; height: 20px; stroke: rgba(255,255,255,.3); fill: none; stroke-width: 1.5;
+      transition: .3s; pointer-events: none;
+    }
+    .login-input {
+      width: 100%;
+      padding: 16px 16px 16px 48px;
+      background: var(--bg-light);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 12px;
+      color: #fff; font-size: 15px; font-family: 'Inter', sans-serif;
+      transition: all .3s; outline: none;
+    }
+    .login-input:focus {
+      border-color: var(--gold);
+      background: rgba(201,168,76,.03);
+      box-shadow: 0 0 0 4px rgba(201,168,76,.1);
+    }
+    .login-input:focus + .input-icon { stroke: var(--gold); }
+
+    .pass-toggle {
+      position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; cursor: pointer; color: rgba(255,255,255,.3);
+    }
+    .pass-toggle:hover { color: var(--gold); }
+
+    .forgot-link {
+      display: block;
+      text-align: right;
+      font-size: 12px;
+      color: rgba(255,255,255,.4);
+      text-decoration: none;
+      margin-top: -4px;
+      margin-bottom: 24px;
+      transition: .2s;
+    }
+    .forgot-link:hover { color: var(--gold); }
+
+    /* Button */
+    .btn-login {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--gold-deep), var(--gold-bright));
+      border: none; border-radius: 12px;
+      color: #000; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 800;
+      letter-spacing: .1em; text-transform: uppercase; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all .3s;
+      box-shadow: 0 4px 15px rgba(201,168,76,.3);
+    }
+    .btn-login:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(201,168,76,.4);
+    }
+    .btn-login svg { width: 18px; height: 18px; stroke: #000; fill: none; stroke-width: 2.5; transition: .3s; }
+    .btn-login:hover svg { transform: translateX(4px); }
+
+    .spinner {
+      width: 18px; height: 18px; border: 2.5px solid rgba(0,0,0,.3);
+      border-top-color: #000; border-radius: 50%; animation: spin .6s linear infinite; display: none;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .footer-link {
+      text-align: center; margin-top: 24px; font-size: 14px; color: rgba(255,255,255,.4);
+    }
+    .footer-link a { color: var(--gold); text-decoration: none; font-weight: 600; margin-left: 4px; }
+
+    .login-copyright {
+      text-align: center; margin-top: 32px; font-size: 11px; font-weight: 500;
+      color: rgba(255,255,255,.2); letter-spacing: .02em;
+    }
+
+    /* Botão Float Wpp */
+    .float-wpp {
+      position: fixed; bottom: 24px; right: 24px; z-index: 1000;
+      width: 56px; height: 56px;
+      background: #25D366; color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+      transition: all .3s;
+      animation: bounceIn .6s ease-out .8s both;
+    }
+    .float-wpp:hover {
+      transform: scale(1.1) translateY(-4px);
+      box-shadow: 0 10px 30px rgba(37, 211, 102, 0.5);
+    }
+    .float-wpp svg { width: 30px; height: 30px; }
+    
+    @keyframes bounceIn {
+      0% { opacity: 0; transform: scale(.3); }
+      50% { opacity: 1; transform: scale(1.05); }
+      70% { transform: scale(.9); }
+      100% { transform: scale(1); }
+    }
+
+    /* ══ RESPONSIVO ══ */
+    @media (max-width: 960px) {
+      .split-layout { flex-direction: column; }
+      .showcase { flex: none; padding: 60px 24px; text-align: center; }
+      .showcase-content { margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+      .features-row { flex-direction: column; gap: 12px; }
+      .login-panel { flex: none; min-width: 100%; padding: 40px 24px; border-top: 1px solid rgba(201,168,76,.2); }
+      .login-panel::before { display: none; }
+      .showcase::before { background: linear-gradient(180deg, rgba(6,6,5,0.8), var(--bg)); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeRight {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="split-layout">
+    
+    <!-- LADO ESQUERDO: SHOWCASE DO CURSO -->
+    <div class="showcase">
+      <div class="showcase-content">
+        <!-- Logo animada -->
+        <canvas id="logoCrest" class="showcase-logo"></canvas>
+        
+        <div class="showcase-tag">Plataforma de Alunos</div>
+        <h1 class="showcase-title">O Curso Definitivo para o Seu Sucesso</h1>
+        <p class="showcase-desc">
+          Acesse o principal portal de ensino da barbearia. Aperfeiçoe suas técnicas com aulas de alto nível, explore os materiais exclusivos de apoio e conquiste sua certificação com prestígio no mercado.
+        </p>
+
+        <!-- Features -->
+        <div class="features-row">
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div class="feature-text">Aulas 100% Práticas</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </div>
+            <div class="feature-text">Certificado Incluso</div>
+          </div>
+        </div>
+
+        <!-- Prova Social & Garantia -->
+        <div class="trust-row">
+          <div class="social-proof">
+            <div class="avatars">
+              <img src="https://i.pravatar.cc/100?img=11" alt="Aluno 1">
+              <img src="https://i.pravatar.cc/100?img=33" alt="Aluno 2">
+              <img src="https://i.pravatar.cc/100?img=12" alt="Aluno 3">
+              <img src="https://i.pravatar.cc/100?img=59" alt="Aluno 4">
+            </div>
+            <div class="social-text">
+              Junte-se a <strong>+5.000 profissionais</strong> <br>formados pelo nosso método.
+            </div>
+          </div>
+          
+          <div class="trust-divider"></div>
+          
+          <div class="guarantee-seal">
+            <div class="seal-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <div class="seal-text">
+              Garantia de <strong>7 Dias</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LADO DIREITO: LOGIN -->
+    <div class="login-panel">
+      <div class="login-box">
+        
+        <h2 class="login-title-small">Bem-vindo de volta!</h2>
+        <p class="login-subtitle">Insira suas credenciais para acessar os módulos.</p>
+
+        <!-- Hint de Senha -->
+        <div class="pw-hint">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <p>Seu primeiro acesso? <br>Utilize a senha padrão: <strong>Trocarsenha123</strong></p>
+        </div>
+
+        <form class="login-form" onsubmit="handleLogin(event)">
+          <!-- Email -->
+          <div class="input-wrap">
+            <input type="email" id="email" class="login-input" placeholder="E-mail de acesso" required autocomplete="email" />
+            <svg class="input-icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+
+          <!-- Senha -->
+          <div class="input-wrap" style="margin-bottom: 8px;">
+            <input type="password" id="password" class="login-input" placeholder="Senha secreta" required autocomplete="current-password" />
+            <svg class="input-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <button type="button" class="pass-toggle" onclick="togglePass()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+
+          <a href="#" class="forgot-link">Esqueceu a senha?</a>
+
+          <button type="submit" class="btn-login" id="loginBtn">
+            <div class="spinner" id="btnSpinner"></div>
+            <span id="btnText">Acessar Conteúdo</span>
+            <svg id="btnIcon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </form>
+
+        <div class="footer-link">
+          Ainda não é aluno? <a href="vendas.html">Assine agora</a>
+        </div>
+        
+        <div class="login-copyright">
+          © Copyright Curso Barbeiro Profissional - Todos os Direitos Reservados.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Botão Flutuante WhatsApp Suporrte -->
+  <a href="https://api.whatsapp.com/send?phone=5521981498799&text=Olá!%20Preciso%20de%20ajuda%20com%20meu%20acesso%20ao%20curso." class="float-wpp" target="_blank" title="Suporte via WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+    </svg>
+  </a>
+
+  <script>
+    /* ── Logo Canvas Removal (Mesmo código super ajustado) ── */
+    (function() {
+      const canvas = document.getElementById('logoCrest');
+      const ctx = canvas.getContext('2d');
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = function() {
+        canvas.width = img.width;
+        canvas.height = img.height;
+        // Ajuste no visual
+        canvas.style.width = (160 * img.width / img.height) + 'px';
+        ctx.drawImage(img, 0, 0);
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const data = imageData.data;
+        for (let i = 0; i < data.length; i += 4) {
+          const brightness = data[i] * 0.299 + data[i+1] * 0.587 + data[i+2] * 0.114;
+          if (brightness < 18) data[i+3] = 0;
+          else if (brightness < 40) data[i+3] = Math.round((brightness - 18) / 22 * 255);
+        }
+        ctx.putImageData(imageData, 0, 0);
+      };
+      img.src = 'https://i.ibb.co/jvLYcPLF/image-bloom-low-2x.png';
+    })();
+
+    /* ── Toggle Password ── */
+    function togglePass() {
+      const inp = document.getElementById('password');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    /* ── Login Logic ── */
+    function handleLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById('loginBtn');
+      document.getElementById('btnText').textContent = 'Entrando...';
+      document.getElementById('btnIcon').style.display = 'none';
+      document.getElementById('btnSpinner').style.display = 'block';
+      btn.disabled = true;
+      btn.style.opacity = '.8';
+      
+      setTimeout(() => {
+        window.location.href = 'dashboard.html';
+      }, 1200);
+    }
+  </script>
+</body>
+</html>

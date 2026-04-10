@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aula | Magnatas no Topo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated background -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="dashboard.html" class="nav-brand" style="text-decoration:none">
+      <img src="https://i.ibb.co/cKrST3XH/universo-da-barbearia.jpg" alt="Universo da Barbearia" style="height:48px;width:auto;object-fit:contain;filter:drop-shadow(0 0 8px rgba(255,196,57,0.4));transition:filter 0.3s" onmouseover="this.style.filter='drop-shadow(0 0 14px rgba(255,196,57,0.7))'" onmouseout="this.style.filter='drop-shadow(0 0 8px rgba(255,196,57,0.4))'" />
+    </a>
+    <div class="nav-links">
+      <a href="dashboard.html" class="nav-link">Meus Cursos</a>
+      <a href="#" class="nav-link">Solicitar Aula</a>
+    </div>
+    <div class="nav-right">
+      <div class="search-bar">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        Pesquisar...
+      </div>
+      <div class="nav-user">
+        <div class="user-avatar">L</div>
+        luanfernandes.jiujitsu
+      </div>
+      <a href="index.html" class="nav-logout">Sair</a>
+    </div>
+  </nav>
+
+  <!-- Lesson Layout -->
+  <main class="main-content">
+    <div class="lesson-page-layout">
+      <!-- Main content -->
+      <div class="lesson-main" id="lessonMain">
+        <!-- Injected by JS -->
+      </div>
+      <!-- Sidebar -->
+      <div class="lesson-sidebar" id="lessonSidebar">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // ===== COURSE DATA (same structure as curso.html) =====
+    const coursesData = {
+      "metodo-turbo-caixa-express": {
+        name: "Método Turbo Caixa Express",
+        slug: "metodo-turbo-caixa-express",
+        modules: [
+          {
+            id: 1, name: "Subindo Caixa",
+            lessons: [
+              { id: "l1", name: "Super Aulão Subir Caixa", dur: "1h 0min", done: false, ytId: "gXT-Vn81gsw", materialUrl: "https://tebulozo-metodo-turbo-caixa-express.netlify.app/", pdfUrl: "https://drive.google.com/file/d/1emesNxmZBsgznPdMQSz7UvNiGW_Gw2sq/view" },
+              { id: "l2", name: "Vinte pila & Beta Reader", dur: "4min", done: true, ytId: "4egwHdxcKSw" },
+              { id: "l3", name: "Vendendo sites", dur: "12min", done: false, ytId: null },
+              { id: "l4", name: "Formas reais de ganhar dinheiro", dur: "", done: true, ytId: null },
+            ]
+          },
+          { id: 2, name: "Nicho hot", lessons: [{ id: "l5", name: "Nicho hot", dur: "5min", done: false, ytId: "OwGmkgBpAjY" }] },
+          { id: 3, name: "Maneiras de monetizar", lessons: [{ id: "l6", name: "Maneiras de monetizar", dur: "8min", done: false, ytId: null }] },
+          { id: 4, name: "Ferramentas", lessons: [
+            { id: "l7", name: "Ferramentas part 1", dur: "15min", done: false, ytId: null },
+            { id: "l8", name: "Ferramentas part 2", dur: "12min", done: false, ytId: null },
+            { id: "l9", name: "Ferramentas part 3", dur: "10min", done: false, ytId: null },
+          ]},
+          { id: 5, name: "Telegram", lessons: [
+            { id: "l10", name: "Configurando Telegram", dur: "18min", done: false, ytId: null },
+            { id: "l11", name: "Estratégia de Telegram", dur: "22min", done: false, ytId: null },
+          ]},
+          { id: 6, name: "Criando todo processo na prática", lessons: [{ id: "l12", name: "Processo na prática", dur: "30min", done: false, ytId: null }] },
+        ]
+      },
+      "magnatas-no-topo": {
+        name: "Magnatas no Topo",
+        slug: "magnatas-no-topo",
+        modules: [
+          { id: 1, name: "Bem-vindo ao Curso", lessons: [{ id: "m1l1", name: "Bem-vindos ao curso", dur: "5min", done: false, ytId: "4egwHdxcKSw" }] },
+          { id: 2, name: "Fundamentos do Tráfego", lessons: [
+            { id: "m1l2", name: "O que é tráfego pago", dur: "20min", done: false },
+            { id: "m1l3", name: "Facebook Ads - Introdução", dur: "35min", done: false },
+            { id: "m1l4", name: "Google Ads - Introdução", dur: "28min", done: false },
+          ]},
+          { id: 3, name: "Estratégias Avançadas", lessons: [
+            { id: "m1l5", name: "Remarketing avançado", dur: "42min", done: false },
+            { id: "m1l6", name: "Lookalike audiences", dur: "38min", done: false },
+          ]},
+        ]
+      },
+      "metodo-caliente-models": {
+        name: "Método Caliente Models",
+        slug: "metodo-caliente-models",
+        modules: [
+          { id: 1, name: "Introdução ao Nicho", lessons: [
+            { id: "c1l1", name: "Como funciona o nicho", dur: "15min", done: false, ytId: "OwGmkgBpAjY" },
+            { id: "c1l2", name: "Criando perfil profissional", dur: "22min", done: false },
+          ]},
+          { id: 2, name: "Estratégias de Monetização", lessons: [
+            { id: "c1l3", name: "Precificação e pacotes", dur: "18min", done: false },
+            { id: "c1l4", name: "Tráfego para o nicho", dur: "30min", done: false },
+          ]},
+        ]
+      },
+      "saas": {
+        name: "SaaS",
+        slug: "saas",
+        modules: [
+          { id: 1, name: "Introdução ao SaaS", lessons: [
+            { id: "s1l1", name: "O que é SaaS", dur: "12min", done: false },
+            { id: "s1l2", name: "Ferramentas SaaS", dur: "25min", done: false },
+            { id: "s1l3", name: "Vibe Coding com IA", dur: "45min", done: false },
+          ]},
+        ]
+      },
+    };
+
+    // ===== URL Params =====
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get('slug') || 'metodo-turbo-caixa-express';
+    const lessonId = params.get('lesson');
+    const course = coursesData[slug];
+
+    // Find lesson + module
+    let currentLesson = null;
+    let currentModuleIdx = 0;
+    let currentLessonIdx = 0;
+    let nextLesson = null;
+
+    if (course) {
+      outer: for (let mi = 0; mi < course.modules.length; mi++) {
+        const mod = course.modules[mi];
+        for (let li = 0; li < mod.lessons.length; li++) {
+          if (mod.lessons[li].id === lessonId) {
+            currentLesson = mod.lessons[li];
+            currentModuleIdx = mi;
+            currentLessonIdx = li;
+            // find next
+            if (li + 1 < mod.lessons.length) nextLesson = mod.lessons[li + 1];
+            else if (mi + 1 < course.modules.length) nextLesson = course.modules[mi + 1].lessons[0];
+            break outer;
+          }
+        }
+      }
+      // Default to first lesson
+      if (!currentLesson && course.modules.length) {
+        currentLesson = course.modules[0].lessons[0];
+        currentModuleIdx = 0;
+        currentLessonIdx = 0;
+        if (course.modules[0].lessons.length > 1) nextLesson = course.modules[0].lessons[1];
+        else if (course.modules.length > 1) nextLesson = course.modules[1].lessons[0];
+      }
+    }
+
+    function computeModuleProgress(mod) {
+      const done = mod.lessons.filter(l => l.done).length;
+      return { done, total: mod.lessons.length, pct: Math.round(done / mod.lessons.length * 100) };
+    }
+
+    function renderLesson() {
+      if (!course || !currentLesson) {
+        document.getElementById('lessonMain').innerHTML = '<p style="color:var(--text-muted);padding:40px">Aula não encontrada.</p>';
+        return;
+      }
+      document.title = `${currentLesson.name} | Magnatas no Topo`;
+
+      const nextUrl = nextLesson ? `aula.html?slug=${slug}&lesson=${nextLesson.id}` : `curso.html?slug=${slug}`;
+
+      // Build video embed
+      let videoContent = '';
+      if (currentLesson.ytId) {
+        videoContent = `<iframe src="https://www.youtube.com/embed/${currentLesson.ytId}?rel=0&modestbranding=1" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+          allowfullscreen title="${currentLesson.name}"></iframe>`;
+      } else {
+        videoContent = `
+          <div class="video-placeholder">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            <p style="font-size:14px">Vídeo em carregamento...</p>
+          </div>`;
+      }
+
+      // Build links section
+      let linksHtml = '';
+      if (currentLesson.materialUrl) {
+        linksHtml += `<a href="${currentLesson.materialUrl}" target="_blank" class="lesson-ext-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          ${currentLesson.materialUrl}
+        </a>`;
+      }
+      if (currentLesson.pdfUrl) {
+        linksHtml += `<a href="${currentLesson.pdfUrl}" target="_blank" class="btn-pdf">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Baixar material de apoio (PDF)
+        </a>`;
+      }
+
+      document.getElementById('lessonMain').innerHTML = `
+        <div class="lesson-breadcrumb">
+          <a href="dashboard.html" class="home-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </a>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity:.4"><polyline points="9 18 15 12 9 6"/></svg>
+          <a href="curso.html?slug=${slug}">${course.name}</a>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity:.4"><polyline points="9 18 15 12 9 6"/></svg>
+          <span>${currentLesson.name}</span>
+        </div>
+
+        <div class="video-container">
+          ${videoContent}
+        </div>
+
+        <div class="lesson-title-row">
+          <h1 class="lesson-main-title">${currentLesson.name}</h1>
+          <button class="btn-mark-done ${currentLesson.done ? 'done' : ''}" id="markDoneBtn" onclick="toggleDone()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="12" cy="12" r="10" stroke-width="1.5"/><polyline points="9 12 11 14 15 10"/>
+            </svg>
+            Marcar como concluída
+          </button>
+        </div>
+
+        ${linksHtml ? `<div class="lesson-links">${linksHtml}</div>` : ''}
+
+        <div class="action-row">
+          ${nextLesson ? `<a href="${nextUrl}" class="btn-next-lesson">
+            ${nextLesson.name}
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>` : ''}
+        </div>
+
+        <div class="comments-section">
+          <h3 class="comments-title">Comentários <span style="color:var(--text-muted);font-weight:400">(0)</span></h3>
+          <div class="comment-input-wrap">
+            <textarea class="comment-input" placeholder="Deixe seu comentário..."></textarea>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSidebar() {
+      if (!course) return;
+
+      let html = `
+        <div class="sidebar-header">
+          <span class="sidebar-title">Conteúdo do curso</span>
+          <a href="curso.html?slug=${slug}" class="sidebar-see-all">Ver tudo →</a>
+        </div>
+      `;
+
+      course.modules.forEach((mod, mi) => {
+        const prog = computeModuleProgress(mod);
+        const isCurrentModule = mi === currentModuleIdx;
+
+        html += `
+          <div class="sidebar-module ${isCurrentModule ? 'open' : ''}" id="sbmod-${mod.id}">
+            <div class="sidebar-module-header" onclick="toggleSbModule(${mod.id})">
+              <div class="sidebar-module-left">
+                <div class="sidebar-module-num">${mi + 1}</div>
+                <div>
+                  <div class="sidebar-module-name">${mod.name}</div>
+                  <div class="sidebar-module-sub">${prog.done}/${prog.total} aulas concluídas</div>
+                  <div class="sidebar-progress-mini">
+                    <div class="sidebar-progress-mini-fill" style="width:${prog.pct}%"></div>
+                  </div>
+                </div>
+              </div>
+              <svg class="sidebar-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </div>
+            <div class="sidebar-lessons">
+              ${mod.lessons.map(lesson => {
+                const isActive = lesson.id === currentLesson?.id;
+                return `
+                  <a href="aula.html?slug=${slug}&lesson=${lesson.id}" class="sidebar-lesson ${isActive ? 'active' : ''}">
+                    <div class="sidebar-lesson-left">
+                      <div class="sidebar-lesson-check ${lesson.done ? 'done' : ''}">
+                        ${lesson.done ? '✓' : ''}
+                      </div>
+                      <span class="sidebar-lesson-name">▶ ${lesson.name}</span>
+                    </div>
+                    ${lesson.dur ? `<span class="sidebar-lesson-dur">${lesson.dur}</span>` : ''}
+                  </a>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      document.getElementById('lessonSidebar').innerHTML = html;
+    }
+
+    function toggleSbModule(id) {
+      const mod = document.getElementById('sbmod-' + id);
+      if (mod) mod.classList.toggle('open');
+    }
+
+    let isDone = currentLesson?.done || false;
+    function toggleDone() {
+      isDone = !isDone;
+      const btn = document.getElementById('markDoneBtn');
+      if (isDone) {
+        btn.classList.add('done');
+        btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10" stroke-width="1.5"/><polyline points="9 12 11 14 15 10"/></svg> Concluída ✓`;
+      } else {
+        btn.classList.remove('done');
+        btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10" stroke-width="1.5"/><polyline points="9 12 11 14 15 10"/></svg> Marcar como concluída`;
+      }
+    }
+
+    renderLesson();
+    renderSidebar();
+  </script>
+</body>
+</html>

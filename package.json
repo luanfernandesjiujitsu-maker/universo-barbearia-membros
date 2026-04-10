@@ -1,0 +1,13 @@
+{
+  "name": "universo-barbearia-backend",
+  "version": "1.0.0",
+  "description": "Backend para recepção de webhooks Kiwify",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}
